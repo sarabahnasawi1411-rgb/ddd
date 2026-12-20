@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة قانون التعاقدات الحكومية المصرية - قانون 182 لسنة 2018 ولائحته التنفيذية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Cairo Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#0f172a',
+                            900: '#0b1329',
+                            950: '#050b18',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#d97706',
+                            600: '#b45309',
+                            700: '#92400e',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+        }
+        .navy-gradient {
+            background: linear-gradient(135deg, #0b1329 0%, #1e293b 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col custom-scrollbar">
+
+    <!-- Top Header / Banner -->
+    <header class="navy-gradient text-white border-b-4 border-gold-500 sticky top-0 z-40 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4 text-right">
+                    <div class="w-14 h-14 rounded-full bg-slate-800/80 border-2 border-gold-400 flex items-center justify-center text-gold-400 shadow-inner flex-shrink-0">
+                        <i class="fa-solid font-bold text-2xl fa-scale-balanced"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-gold-500/20 text-gold-400 text-xs px-2.5 py-0.5 rounded-full border border-gold-500/30 font-semibold">جمهورية مصر العربية</span>
+                            <span class="text-xs text-slate-300">الجريدة الرسمية - العدد 39 مكرر (أ)</span>
+                        </div>
+                        <h1 class="text-xl md:text-2xl font-black text-white mt-1">قانون تنظيم التعاقدات التي تبرمها الجهات العامة</h1>
+                        <p class="text-xs text-slate-300">القانون رقم 182 لسنة 2018 ولائحته التنفيذية (قرار وزير المالية رقم 692 لسنة 2019)</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="showFavoritesBtn" onclick="toggleFavoritesFilter()" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-gold-400 border border-gold-500/40 px-4 py-2 rounded-xl text-sm font-semibold transition shadow-sm">
+                        <i class="fa-solid fa-bookmark text-gold-400"></i>
+                        <span>المفضلة</span>
+                        <span id="favCountBadge" class="bg-gold-500 text-slate-900 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+                    </button>
+                    <button onclick="resetFilters()" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 px-3 py-2 rounded-xl text-sm font-medium transition">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span class="hidden sm:inline">إعادة ضبط</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Dashboard Section -->
+    <section class="bg-white border-b border-slate-200 shadow-sm py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 shadow-sm hover:border-gold-400 transition">
+                    <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium">إجمالي مواد القانون</div>
+                        <div class="text-xl font-bold text-slate-800">91 مادة</div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 shadow-sm hover:border-gold-400 transition">
+                    <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg">
+                        <i class="fa-solid fa-folder-tree"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium">عدد الأبواب الرئيسية</div>
+                        <div class="text-xl font-bold text-slate-800">5 أبواب</div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 shadow-sm hover:border-gold-400 transition">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium">طرق التعاقد القانونية</div>
+                        <div class="text-xl font-bold text-slate-800">8 طرق</div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 shadow-sm hover:border-gold-400 transition">
+                    <div class="w-10 h-10 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium">مواد اللائحة التنفيذية</div>
+                        <div class="text-xl font-bold text-slate-800">196 مادة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Sidebar Controls & Chapter Nav -->
+            <aside class="lg:col-span-4 space-y-6">
+                
+                <!-- Search & Filters Card -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+                    <h2 class="text-lg font-bold text-slate-900 border-b pb-3 border-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-filter text-gold-600"></i>
+                        <span>محرك البحث والتصفية</span>
+                    </h2>
+
+                    <!-- Search Input -->
+                    <div class="relative">
+                        <input type="text" id="searchInput" oninput="applyFilters()" placeholder="ابحث برقم المادة، كلمة مفتاحية، أو نص..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pr-10 pl-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-slate-400"></i>
+                    </div>
+
+                    <!-- Filter by Chapter -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">تصفية حسب الباب:</label>
+                        <select id="chapterFilter" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+                            <option value="ALL">جميع الأبواب</option>
+                            <option value="1">الباب الأول: أحكام عامة وتخطيط الاحتياجات</option>
+                            <option value="2">الباب الثاني: طرق التعاقد واختصاصاتها</option>
+                            <option value="3">الباب الثالث: إجراءات الطرح والترسية</option>
+                            <option value="4">الباب الرابع: تنفيذ العقود ومقاولات الأعمال</option>
+                            <option value="5">الباب الخامس: التوريدات والخدمات والأعمال الفنية</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter by Content Type -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">نوع العرض والبيانات:</label>
+                        <select id="contentTypeFilter" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+                            <option value="ALL">عرض نصوص القانون واللائحة معا</option>
+                            <option value="LAW">نص القانون الأساسي فقط</option>
+                            <option value="EXEC">نصوص اللائحة التنفيذية فقط</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter Tag/Category -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">التصنيف الموضوعي:</label>
+                        <select id="topicFilter" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+                            <option value="ALL">جميع الموضوعات والأنشطة</option>
+                            <option value="planning">التخطيط وإعداد كراسة الشروط</option>
+                            <option value="methods">طرق وأساليب التعاقد</option>
+                            <option value="guarantee">التأمينات والضمانات المالية</option>
+                            <option value="execution">فروق الأسعار والتغيرات وتأخير التنفيذ</option>
+                            <option value="penalties">الفسخ والشطب والجزاءات</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Navigation Accordion / Fast Index -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                    <h2 class="text-lg font-bold text-slate-900 border-b pb-3 border-slate-100 flex items-center justify-between">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-list-ol text-gold-600"></i>
+                            <span>التنقل السريع بين الأبواب</span>
+                        </span>
+                        <span class="text-xs text-slate-500 font-normal">فهرس المواد</span>
+                    </h2>
+                    
+                    <div class="mt-4 space-y-2 text-sm">
+                        <button onclick="filterByChapter('1')" class="w-full text-right px-3 py-2 rounded-xl hover:bg-slate-100 flex items-center justify-between transition text-slate-700 font-medium">
+                            <span>الباب 1: أحكام عامة وتخطيط</span>
+                            <span class="text-xs bg-slate-200 px-2 py-0.5 rounded-full text-slate-600">المواد 1-6</span>
+                        </button>
+                        <button onclick="filterByChapter('2')" class="w-full text-right px-3 py-2 rounded-xl hover:bg-slate-100 flex items-center justify-between transition text-slate-700 font-medium">
+                            <span>الباب 2: طرق التعاقد</span>
+                            <span class="text-xs bg-slate-200 px-2 py-0.5 rounded-full text-slate-600">المواد 7-16</span>
+                        </button>
+                        <button onclick="filterByChapter('3')" class="w-full text-right px-3 py-2 rounded-xl hover:bg-slate-100 flex items-center justify-between transition text-slate-700 font-medium">
+                            <span>الباب 3: الطرح والترسية</span>
+                            <span class="text-xs bg-slate-200 px-2 py-0.5 rounded-full text-slate-600">المواد 17-40</span>
+                        </button>
+                        <button onclick="filterByChapter('4')" class="w-full text-right px-3 py-2 rounded-xl hover:bg-slate-100 flex items-center justify-between transition text-slate-700 font-medium">
+                            <span>الباب 4: تنفيذ المقاولات</span>
+                            <span class="text-xs bg-slate-200 px-2 py-0.5 rounded-full text-slate-600">المواد 41-70</span>
+                        </button>
+                        <button onclick="filterByChapter('5')" class="w-full text-right px-3 py-2 rounded-xl hover:bg-slate-100 flex items-center justify-between transition text-slate-700 font-medium">
+                            <span>الباب 5: التوريدات والخدمات</span>
+                            <span class="text-xs bg-slate-200 px-2 py-0.5 rounded-full text-slate-600">المواد 71-90</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Info Help Card -->
+                <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-lg relative overflow-hidden">
+                    <div class="absolute -left-6 -bottom-6 w-24 h-24 bg-gold-500/20 rounded-full blur-xl"></div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <i class="fa-solid fa-circle-info text-gold-400 text-xl"></i>
+                        <h3 class="font-bold text-gold-400">التحليل الفني والهندسي</h3>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        اضغط على زر <span class="text-gold-400 font-bold">"التحليل الهندسي والإجرائي"</span> داخل كارت كل مادة لاستعراض الشروط المستندية والدورة المستندية والاشتراطات الهندسية المرتبطة بأعمال الترسية والتنفيذ.
+                    </p>
+                </div>
+
+            </aside>
+
+            <!-- Main Stream Container for Articles Cards -->
+            <main class="lg:col-span-8 space-y-6">
+                
+                <!-- Results Bar Header -->
+                <div class="flex items-center justify-between bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-sm font-semibold text-slate-700">
+                        عرض المواد القانونية: <span id="articlesCount" class="text-gold-600 font-bold">0</span> مادة معروضة
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="expandAllCards()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-slate-700 font-medium transition">
+                            <i class="fa-solid fa-angles-down ml-1"></i> فتح الكل
+                        </button>
+                        <button onclick="collapseAllCards()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-slate-700 font-medium transition">
+                            <i class="fa-solid fa-angles-up ml-1"></i> إغلاق الكل
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cards Render Area -->
+                <div id="articlesList" class="space-y-6">
+                    <!-- Dynamic rendering will insert cards here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="noResults" class="hidden bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm">
+                    <i class="fa-solid fa-folder-open text-5xl text-slate-300 mb-4"></i>
+                    <h3 class="text-lg font-bold text-slate-800">لم يتم العثور على أي مواد مطابقة للبحث!</h3>
+                    <p class="text-sm text-slate-500 mt-1">يرجى تجربة كلمات بحث أخرى أو إعادة ضبط الفلاتر.</p>
+                    <button onclick="resetFilters()" class="mt-4 bg-gold-500 hover:bg-gold-600 text-slate-900 font-bold text-sm px-4 py-2 rounded-xl transition shadow">
+                        إعادة ضبط الفلاتر
+                    </button>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Article Detail / Engineering Analysis Modal -->
+    <div id="analysisModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white border border-slate-200 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+            
+            <!-- Modal Header -->
+            <div class="navy-gradient text-white p-5 border-b-2 border-gold-500 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center border border-gold-500/30">
+                        <i class="fa-solid fa-diagram-project text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 id="modalTitle" class="font-bold text-lg text-gold-400">التحليل التعاقدي والهندسي للمادة</h3>
+                        <p id="modalSubTitle" class="text-xs text-slate-300">الدورة الإجرائية والمستندات المطلوبة</p>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white p-2 rounded-lg transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 overflow-y-auto custom-scrollbar space-y-6">
+                
+                <!-- Engineering Matrix Box -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2 border-b border-slate-200 pb-2">
+                        <i class="fa-solid fa-compass-drafting text-gold-600"></i>
+                        <span>الاشتراطات الهندسية والتعاقدية</span>
+                    </h4>
+                    <p id="modalEngineeringText" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- Procedural Workflow -->
+                <div class="bg-blue-50/50 border border-blue-200 rounded-xl p-4 space-y-3">
+                    <h4 class="font-bold text-blue-900 text-sm flex items-center gap-2 border-b border-blue-200 pb-2">
+                        <i class="fa-solid fa-list-check text-blue-600"></i>
+                        <span>المستندات والدورة الإجرائية الواجبة</span>
+                    </h4>
+                    <ul id="modalDocsList" class="space-y-2 text-xs text-slate-700 list-disc list-inside leading-relaxed">
+                        <!-- Populated dynamically -->
+                    </ul>
+                </div>
+
+                <!-- Penalty or Impact Warning -->
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                    <h4 class="font-bold text-amber-900 text-sm flex items-center gap-2 mb-1">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
+                        <span>الأثر القانوني والمالي عند المخالفة</span>
+                    </h4>
+                    <p id="modalWarningText" class="text-xs text-amber-800 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-slate-100 px-6 py-4 border-t border-slate-200 flex justify-end">
+                <button onclick="closeModal()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm px-5 py-2 rounded-xl transition">
+                    إغلاق النافذة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Box -->
+    <div id="toast" class="fixed bottom-5 left-5 bg-slate-900 text-white border border-gold-500/50 px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i class="fa-solid fa-circle-check text-gold-400 text-lg"></i>
+        <span id="toastMsg" class="text-sm font-medium">تمت العملية بنجاح</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-auto text-xs">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
+            <p class="font-medium text-slate-300">منظومة التعاقدات الحكومية المصرية - قانون 182 لسنة 2018 ولائحته التنفيذية</p>
+            <p>دليل تعاقدي وهندسي تفاعلي مخصص للمستشارين القانونيين، مهندسي عقود التوريدات والمقاولات، وأعضاء لجان البت والفحص.</p>
+            <p class="text-slate-500">© جميع الحقوق محفوظة - جمهورية مصر العربية</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data Logic & Application Script -->
+    <script>
+        // Data Store containing Law Articles, Corresponding Executive Regulations, and Engineering Analyses
+        const lawArticlesData = [
+            {
+                id: 1,
+                chapter: "1",
+                chapterTitle: "الباب الأول: أحكام عامة وتخطيط الاحتياجات",
+                number: 1,
+                title: "نطاق سريان القانون والأهداف الرئيسية",
+                topic: "planning",
+                lawText: "تسري أحكام هذا القانون على وحدات الجهاز الإداري للدولة من وزارات ومصالح وأجهزة لها موازنات خاصة، وعلى وحدات الإدارة المحلية، والهيئات العامة خدمية كانت أو اقتصادية. ويهدف القانون إلى التخطيط المسبق للاحتياجات، وتعزيز الشفافية وحرية المنافسة، وتشجيع المشروعات الصغيرة والمتناهية الصغر.",
+                execText: "مادة (1 - اللائحة التنفيذية): تلتزم كافة الجهات الخاضعة للقانون بإعداد سجل الكتروني يدون به كافة بيانات الموردين والمقاولين والاستشاريين مع تحديثه دورياً، وتطبيق المبادئ الشاملة للحوكمة والشفافية في جميع مراحل إجراءات الطرح والترسية.",
+                engineeringText: "يتطلب التطبيق الإنجازي تحديد المسؤوليات الفنية والمالية للجهات قبل البدء في إجراءات الطرح. يلتزم المهندس الاستشاري والجهة بالتأكد من عدم وجود تضارب في المصالح وحظر إبرام أي عقود دون اعتمادات مالية مؤكدة.",
+                documentsNeeded: [
+                    "خطاب تحديد الاعتماد المالي المعتمد من السلطة المختصة.",
+                    "بيان إدراج المشروع ضمن الخطة الاستثمارية للجهة.",
+                    "إقرار التوافق مع سياسات الشفافية ومنع تضارب المصالح."
+                ],
+                warning: "بطلان أي إجراء تعاقدي يتم على خلاف نطاق هذا القانون أو بدون توفير اعتمادات مالية مسبقة، مع تعرض المتسبب للمساءلة التأديبية."
+            },
+            {
+                id: 2,
+                chapter: "1",
+                chapterTitle: "الباب الأول: أحكام عامة وتخطيط الاحتياجات",
+                number: 2,
+                title: "إعداد دراسات الجدول وتخطيط الاحتياجات وحظر تجزئة العقود",
+                topic: "planning",
+                lawText: "تلتزم الجهات العامة بإعداد دراسة احتياجاتها سنوياً قبل بدء السنة المالية، ولا يجوز للجهة جزئة العقود بقصد تفادي أحكام هذا القانون ومبالغ النصاب المقررة لطرق التعاقد المختلفة.",
+                execText: "مادة (4 و5 - اللائحة التنفيذية): تلتزم الإدارة التعاقدية بتجميع الاحتياجات من الإدارات الفنية في نموذج موحد، وتحديد القيمة التقديرية بناءً على دراسة سوق حديثة ومستندات موثقة دون تجزئة العمليات المتشابهة ذات الطبيعة الواحدة.",
+                engineeringText: "يمنع هندسياً تقسيم مقاولة إنشاء أو توريد ذات موقع ومواصفات موحدة إلى عدة أوامر إسناد أو مناقصات محدودة لتفادي العرض على لجان البت الأعلى أو السلطة المختصة. يلتزم المهندس بإعداد جدول كميات وحصر شامل متكامل.",
+                documentsNeeded: [
+                    "خطة الاحتياجات السنوية المعتمدة.",
+                    "تقرير دراسة السوق والأسعار السائدة (Market Survey).",
+                    "نماذج المقايسات التقديرية الشاملة للعملية دون تجزئة."
+                ],
+                warning: "تجزئة التعاقد تعتبر مخالفة مالية وقانونية جسيمة تُعرض المتسبب لإحالة للنيابة الإدارية وإلغاء إجراءات التعاقد."
+            },
+            {
+                id: 7,
+                chapter: "2",
+                chapterTitle: "الباب الثاني: طرق التعاقد واختصاصاتها",
+                number: 7,
+                title: "طرق التعاقد الأصلية والاستثنائية",
+                topic: "methods",
+                lawText: "يكون التعاقد على شراء المنقولات أو التكليف بنقلها أو بالإستئجار أو بالمقاولات أو الأعمال الاستشارية عن طريق مناقصة عامة. ولا يجوز الاستثناء والتعاقد بطريق المناقصة المحدودة أو الممارسة أو الاتفاق المباشر إلا بموافقة السلطة المختصة ووفق الشروط المحددة بهذه المواد.",
+                execText: "مادة (15 - اللائحة التنفيذية): يجب أن تشتمل مذكرة العرض على السلطة المختصة للموافقة على اتباع طريق استثنائي (كالمباشر أو الممارسة) على الأسباب الفنية والمالية التي تبرر الخروج عن طريق المناقصة العامة.",
+                engineeringText: "المناقصة العامة هي الأصل الهندسي والتعاقدي لضمان الحصول على أفضل جودة وأقل سعر. اللجوء للممارسة أو الاتفاق المباشر يتطلب إثبات احتكار التكنولوجيا أو حالة الاستعطاف والظروف الطارئة الموثقة تقنياً.",
+                documentsNeeded: [
+                    "مذكرة أسباب الاستثناء معتمدة من السلطة المختصة.",
+                    "تقرير اللجنة الفنية بالخصائص الفريدة أو حالة الضرورة.",
+                    "شهادات الاحتكار أو توكيل الوكيل الحصري إن وجدت."
+                ],
+                warning: "اللجوء إلى الطرق الاستثنائية دون توافر أسبابها وموافقات السلطة المختصة يعرض القرار للإلغاء ومساءلة متخذ القرار."
+            },
+            {
+                id: 12,
+                chapter: "2",
+                chapterTitle: "الباب الثاني: طرق التعاقد واختصاصاتها",
+                number: 12,
+                title: "التعاقد بطريق الاتفاق المباشر وضوابطه",
+                topic: "methods",
+                lawText: "يجوز في الحالات العاجلة التي لا تحتمل إجراءات المناقصة أو الممارسة التعاقد بطريق الاتفاق المباشر بناءً على موافقة السلطة المختصة: لرئيس الهيئة/الوزير حتى 10 ملايين جنيه للمقاولات و5 ملايين للتوريدات، وللرئيس التنفيذي/المحافظ حدود أقل محددة بالقانون.",
+                execText: "مادة (32 - اللائحة التنفيذية): تشكل لجنة لتنفيذ الاتفاق المباشر لا يقل عدد اعضائها عن ثلاثة تضم عناصر فنية ومالية وقانونية للتحقق من مناسبة الأسعار والمواصفات الفنية وتفريغ العروض.",
+                engineeringText: "يستخدم الاتفاق المباشر هندسياً في حالات الكوارث، إصلاح الأعطال المباشرة المفاجئة خطوط المياه/الكهرباء، أو استكمال أعمال مرادفة لا تحتمل التأخير مع وجود مقاول بالموقع.",
+                documentsNeeded: [
+                    "تقرير المعاينة الفنية المعتمد لحالة الطوارئ.",
+                    "محضر لجنة الإسناد المباشر موضحاً به مقارنة الأسعار.",
+                    "عرض الأسعار المعتمد من الشركة أو المقاول المُسند إليه."
+                ],
+                warning: "تجاوز الحدود المالية المسموح بها في الاتفاق المباشر يعتبر مخالفة للقانون المالي وتعدياً على الاختصاصات."
+            },
+            {
+                id: 19,
+                chapter: "3",
+                chapterTitle: "الباب الثالث: إجراءات الطرح والترسية والتأطير",
+                number: 19,
+                title: "التأمين المؤقت (تأمين ابتدائى)",
+                topic: "guarantee",
+                lawText: "يجب أن يؤدى مع كل عرض تأمين مؤقت تحدد قيمته الإدارة التعاقدية ضمن شروط الطرح بنسبة لا تزيد على (2%) من القيمة التقديرية للعملية. ويُرد هذا التأمين للذين لم تفي ركابهم الترسية فور انتهاء مدة سريان العروض أو الترسية.",
+                execText: "مادة (44 - اللائحة التنفيذية): يقدم التأمين المؤقت بإحدى الوسائل الآتية: نقد الدفع الإلكتروني، أو بموجب خطاب ضمان بنكي غير مشروط وصالح لمدة 30 يوماً بعد تاريخ انتهاء مدة سريان العروض.",
+                engineeringText: "يراجع المهندس عضو لجنة الفحص التأمينات المقدمة للتأكد من تغطية مبلغ خطابات الضمان لنسبة 2% وصلاحيته الزمنية وعدم الاقتران بأي شروط تعليقية تمنع تسييله.",
+                documentsNeeded: [
+                    "أصل خطاب الضمان البنكي أو إشعارات السداد الإلكتروني.",
+                    "جدول مراجعة صلاحية التأمين المؤقت من لجنة الفتح.",
+                    "نموذج رد التأمينات للشركات الاستعادية."
+                ],
+                warning: "مصادرة التأمين المؤقت فوراً في حالة سحب مقدم العرض لعطائه قبل ميعاد البت أو الامتناع عن تقديم التأمين النهائي."
+            },
+            {
+                id: 21,
+                chapter: "3",
+                chapterTitle: "الباب الثالث: إجراءات الطرح والترسية والتأطير",
+                number: 21,
+                title: "التأمين النهائي واستكماله",
+                topic: "guarantee",
+                lawText: "على صاحب العطاء المقبول أن يؤدي خلال خمسة عشر يوماً تبدأ من اليوم التالي لإخطاره بكتاب موصى عليه بوفاء عطائه، التأمين النهائي بنسبة (5%) من قيمة العقد، لضمان تنفيذ العقد بشكل كامل.",
+                execText: "مادة (52 - اللائحة التنفيذية): إذا قصر صاحب العطاء المقبول في أداء التأمين النهائي في الموعد المحدد، جاز للجهة مصادرة التأمين المؤقت وإلغاء العقد أو إسناده للمنافس التالي دون الحاجة لاتخاذ إجراءات قضائية.",
+                engineeringText: "يشترط سداد التأمين النهائي قبل التوقيع على العقد أو إصدار أمر الإسناد النهائي بدءاً للجدول الزمني. يحتفظ بالتأمين النهائي حتى الاستلام الابتدائي أو النهائى حسب طبيعة العقد.",
+                documentsNeeded: [
+                    "خطاب الترسية والإخطار بالقبول.",
+                    "أصل خطاب ضمان التأمين النهائي بنسبة 5%.",
+                    "إيصال السداد المالي الصادر من الحسابات."
+                ],
+                warning: "عدم تقديم التأمين النهائي في موعده يترتب عليه إلغاء الترسية ومصادرة التأمين المؤقت والإدراج في قائمة الخاطئين."
+            },
+            {
+                id: 46,
+                chapter: "4",
+                chapterTitle: "الباب الرابع: تنفيذ العقود ومقاولات الأعمال",
+                number: 46,
+                title: "تعديل حجم العقد بالزيادة أو النقص (النسبة المسموحة)",
+                topic: "execution",
+                lawText: "يحق للجهة العامة تعديل كميات أو حجم عقودها بالزيادة أو النقصان في حدود (15%) بالنسبة لكل بند من بنود العقود أو من إجمالي العقد، بنفس الشروط والأسعار، بشرط توافر الاعتماد المالي وموافقة السلطة المختصة.",
+                execText: "مادة (98 - اللائحة التنفيذية): يصدر التعديل بأمر تغيير (Change Order) كتابي معتمد من السلطة المختصة قبل البدء في تنفيذ الأعمال الإضافية وتوضح به الأسباب الهندسية المبررة للزيادة.",
+                engineeringText: "يستلزم تقديم مبررات فنية وهندسية للزيادة (كتغير منسوب التأسيس، تعديل المخططات). إذا تجاوز التعديل نسبة 15%، يلزم إبرام ملحق عقد جديد بموافقة الطرفين أو إعادة الطرح.",
+                documentsNeeded: [
+                    "أمر التغيير الهندسية (Change Order Form).",
+                    "تقرير الاستشاري الفني المسوغ للزيادة أو النقص.",
+                    "موافقة السلطة المختصة وتوفر الاعتماد المالي المالي."
+                ],
+                warning: "تنفيذ أعمال إضافية تتجاوز 15% بدون ملحق عقد رسمي أو اعتماد مالي مسبق يعتبر مخالفة تعاقدية ومالية جسيمة."
+            },
+            {
+                id: 53,
+                chapter: "4",
+                chapterTitle: "الباب الرابع: تنفيذ العقود ومقاولات الأعمال",
+                number: 53,
+                title: "تعديل الأسعار وتعديل تكلفة المقاولات (فروق الأسعار)",
+                topic: "execution",
+                lawText: "تلتزم الجهة المتعاقدة بتعديل قيمة عقد المقاولة بالزيادة أو النقصان وفقاً للتغير في تكلفة بنود العقد التي تطرأ بعد التاريخ المحدد لفتح مظاريف العروض الفنية، طبقاً للجدول الزمني والمعاملات السعرية المحددة بكراسة الشروط.",
+                execText: "مادة (112 - اللائحة التنفيذية): يتم تطبيق معادلة تغيير الأسعار بصفة شهرية بحسب الأرقام القياسية لأسعار المكونات الصادرة من الجهاز المركزي للتعبئة العامة والإحصاء.",
+                engineeringText: "يتولى المهندس الاستشاري مراجعة معادلة فروق الأسعار شهرياً بحسب الأرقام القياسية الرسمية (الإسمنت، الحديد، الوقود...) وتطبيقها على الأعمال المنفذة داخل مدة العقد الأصلية فقط دون فترات التأخير الناتجة عن المقاول.",
+                documentsNeeded: [
+                    "جدول المعادلة السعرية المعتمد بكراسة الشروط.",
+                    "النشرات الشهرية للرقم القياسي لأسعار المستهلكين والمواد.",
+                    "مستخلصات الأعمال المستحقة موزعة شهرياً."
+                ],
+                warning: "لا تصرف فروق الأسعار عن الأعمال المتأخرة بسبب يرجع للمقاول، وإنما يصرف النقصان فقط لصالح الجهة."
+            },
+            {
+                id: 60,
+                chapter: "4",
+                chapterTitle: "الباب الرابع: تنفيذ العقود ومقاولات الأعمال",
+                number: 60,
+                title: "مد فترة تنفيذ العقد وغرامات التأخير",
+                topic: "execution",
+                lawText: "إذا تأخر المتعاقد في تنفيذ العقد عن المواعيد المحتسبة، تحسب عليه غرامة تأخير لا تتجاوز (10%) في عقود المقاولات و(3%) في التوريدات، دون الحاجة للتنبيه أو إنذار أو اتخاذ إجراءات قضائية. ويجوز إعفاء المتعاقد إذا كان التأخير لظروف خارجة عن إرادته.",
+                execText: "مادة (120 - اللائحة التنفيذية): تدرس لجنة فنية هندسية طلبات مد المدة المقدمة من المقاول، ولا يعفى المقاول من الغرامة إلا بعد إثبات أن التأخير عادٍ لأسباب تعود للجهة أو للقوة القاهرة.",
+                engineeringText: "يتوجب على مهندس المشروع إعداد تحليل للجدول الزمني المسار الحر (Critical Path Analysis) لإثبات مدى تأثير التأخير على تاريخ الإنجاز النهائي وتحديد مسؤولية الطرفين.",
+                documentsNeeded: [
+                    "طلب المتعاقد لمد المدة مسبباً.",
+                    "تقرير المهندس المشرف وتحليل المسار الحرج (CPM).",
+                    "محضر لجنة البت في طلبات مد المواعيد والإعفاء."
+                ],
+                warning: "تجاوز الحد الأقصى لغرامة التأخير يوجب على الجهة النظر في فسخ العقد أو التنفيذ على حساب المقاول."
+            },
+            {
+                id: 67,
+                chapter: "4",
+                chapterTitle: "الباب الرابع: تنفيذ العقود ومقاولات الأعمال",
+                number: 67,
+                title: "فسخ العقد وإلغاؤه وسحب الأعمال",
+                topic: "penalties",
+                lawText: "يُفسخ العقد تلقائياً وبقوة القانون إذا ثبت أن المتعاقد استعمل الغش أو التلاعب أو الرشوة في سائر مراحل التعاقد والتنفيذ. كما يجوز للجهة فسخ العقد أو سحب الأعمال إذا أخل المتعاقد بأحد شروطه الجوهرية بعد إخطاره.",
+                execText: "مادة (135 - اللائحة التنفيذية): في حالة سحب الأعمال أو الفسخ، يتم اتخاذ إجراءات الحصر والتحفظ على الموقع والمعدات بموجب لجنة تشكل لهذا الغرض، ويصادر التأمين النهائي فوراً.",
+                engineeringText: "يتطلب الفسخ أو سحب الأعمال إعداد محضر جرد فني شامخ للأعمال المنجزة والمواد المشونة بالموقع بحضور المتعاقد أو في غيابه بعد إثبات امتناعه بتسجيل رسمي.",
+                documentsNeeded: [
+                    "الإخطارات والإنذارات الرسمية الموجهة للمتعاقد.",
+                    "محضر لجنة الجرد التحفظي للموقع والمعدات.",
+                    "قرار الفسخ وسحب الأعمال الصادر من السلطة المختصة."
+                ],
+                warning: "الفسخ يترتب عليه شطب الشركة من سجل المتعاقدين وتحميلها بالفروق المالية الناتجة عن التنفيذ على حسابها."
+            },
+            {
+                id: 75,
+                chapter: "5",
+                chapterTitle: "الباب الخامس: التوريدات والخدمات والأعمال الفنية",
+                number: 75,
+                title: "استلام الأصناف والتوريدات وفحصها",
+                topic: "penalties",
+                lawText: "تشكل بكل جهة لجنة لإستلام الأصناف الموردة وفحصها ومطابقتها للمواصفات الفنية والشروط الواردة في العقد والعينات المقبولة، ولا يجوز قبول أجزاء مخالطة للمواصفات إلا بموافقة صريحة وفق القواعد.",
+                execText: "مادة (150 - اللائحة التنفيذية): تلتزم لجنة الفحص بالمعاينة خلال المواعيد المحددة بكراسة الشروط وإصدار محضر الفحص والقبول أو الأرفاض مسبباً خلال 7 أيام عمل.",
+                engineeringText: "يخضع الاستلام والتوريد لاختبارات الجودة والفحوص المعملية المعتمدة (Factory Acceptance Testing - FAT / Site Acceptance Testing - SAT) بموجب شهادات معايرة رسمية.",
+                documentsNeeded: [
+                    "إذن التوريد المؤقت من المخازن.",
+                    "محضر لجنة الفحص والاستلام الفني.",
+                    "شهادات المنشأ والاختبارات المعملية والضمان."
+                ],
+                warning: "قبول توريدات غير مطابقة للمواصفات الفنية يحمل أعضاء لجنة الفحص المساءلة الجنائية والمالية مباشرة."
+            }
+        ];
+
+        // App State Management
+        let favorites = JSON.parse(localStorage.getItem('law182_favs')) || [];
+        let currentFilteredData = [...lawArticlesData];
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            renderArticles(lawArticlesData);
+            updateFavBadge();
+        });
+
+        // Main Dynamic Rendering Function
+        function renderArticles(articles) {
+            const container = document.getElementById('articlesList');
+            const noRes = document.getElementById('noResults');
+            const countElem = document.getElementById('articlesCount');
+            const contentType = document.getElementById('contentTypeFilter').value;
+
+            countElem.innerText = articles.length;
+
+            if (articles.length === 0) {
+                container.innerHTML = '';
+                noRes.classList.remove('hidden');
+                return;
+            } else {
+                noRes.classList.add('hidden');
+            }
+
+            container.innerHTML = articles.map(item => {
+                const isFav = favorites.includes(item.id);
+                const favClass = isFav ? 'text-gold-500 fill-current' : 'text-slate-400';
+                
+                return `
+                <div class="bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-md transition duration-200 overflow-hidden article-card" id="article-${item.id}">
+                    
+                    <!-- Card Header Bar -->
+                    <div class="bg-slate-900 text-white p-4 flex flex-wrap items-center justify-between gap-3 border-b border-gold-500/40">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-gold-500 text-slate-950 font-black px-3 py-1 rounded-xl text-sm shadow-sm">
+                                مادة ${item.number}
+                            </span>
+                            <div>
+                                <h3 class="font-bold text-white text-base">${item.title}</h3>
+                                <span class="text-xs text-slate-300 font-normal">${item.chapterTitle}</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Icons -->
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleFavorite(${item.id})" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-lg transition" title="إضافة للمفضلة">
+                                <i class="fa-solid fa-bookmark ${favClass} text-base" id="fav-icon-${item.id}"></i>
+                            </button>
+                            <button onclick="copyArticleText(${item.id})" class="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg transition" title="نسخ النص">
+                                <i class="fa-solid fa-copy text-base"></i>
+                            </button>
+                            <button onclick="toggleCardBody(${item.id})" class="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg transition">
+                                <i class="fa-solid fa-chevron-down text-base transition-transform duration-200" id="chevron-${item.id}"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div id="card-body-${item.id}" class="p-5 space-y-5">
+                        
+                        <!-- Law Text Block -->
+                        ${(contentType === 'ALL' || contentType === 'LAW') ? `
+                        <div class="bg-slate-50 border-r-4 border-gold-500 p-4 rounded-l-xl">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-gold-700 bg-gold-100/80 px-2.5 py-0.5 rounded-md">
+                                    <i class="fa-solid fa-scale-balanced ml-1"></i> نص القانون رقم 182 لسنة 2018
+                                </span>
+                            </div>
+                            <p class="text-slate-800 text-sm leading-relaxed font-medium text-justify">
+                                ${item.lawText}
+                            </p>
+                        </div>
+                        ` : ''}
+
+                        <!-- Executive Regulation Text Block -->
+                        ${(contentType === 'ALL' || contentType === 'EXEC') ? `
+                        <div class="bg-blue-50/60 border-r-4 border-blue-600 p-4 rounded-l-xl">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-md">
+                                    <i class="fa-solid fa-scroll ml-1"></i> نص اللائحة التنفيذية (قرار 692 لسنة 2019)
+                                </span>
+                            </div>
+                            <p class="text-slate-800 text-sm leading-relaxed text-justify">
+                                ${item.execText}
+                            </p>
+                        </div>
+                        ` : ''}
+
+                        <!-- Engineering & Procedural Action Button -->
+                        <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs text-slate-400">التصنيف الموضوعي:</span>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">
+                                    ${getTopicBadge(item.topic)}
+                                </span>
+                            </div>
+                            
+                            <button onclick="openModal(${item.id})" class="bg-slate-900 hover:bg-gold-600 text-white hover:text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow flex items-center gap-2">
+                                <i class="fa-solid fa-diagram-project text-gold-400"></i>
+                                <span>التحليل التعاقدي والهندسي للمادة</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // Helper Topic Label Loader
+        function getTopicBadge(topicKey) {
+            const map = {
+                planning: "إعداد وتخطيط الاحتياجات",
+                methods: "طرق وأساليب التعاقد",
+                guarantee: "التأمينات والضمانات المالية",
+                execution: "فروق الأسعار وأوامر التغيير",
+                penalties: "الجزاءات والاستلام والفسخ"
+            };
+            return map[topicKey] || "عام";
+        }
+
+        // Live Dynamic Filtering
+        function applyFilters() {
+            const searchVal = document.getElementById('searchInput').value.trim().toLowerCase();
+            const chapterVal = document.getElementById('chapterFilter').value;
+            const topicVal = document.getElementById('topicFilter').value;
+
+            currentFilteredData = lawArticlesData.filter(item => {
+                // Chapter Filter
+                const matchChapter = (chapterVal === 'ALL' || item.chapter === chapterVal);
+                
+                // Topic Filter
+                const matchTopic = (topicVal === 'ALL' || item.topic === topicVal);
+
+                // Search Box Filter
+                const matchSearch = searchVal === '' || 
+                    item.number.toString().includes(searchVal) ||
+                    item.title.toLowerCase().includes(searchVal) ||
+                    item.lawText.toLowerCase().includes(searchVal) ||
+                    item.execText.toLowerCase().includes(searchVal);
+
+                return matchChapter && matchTopic && matchSearch;
+            });
+
+            renderArticles(currentFilteredData);
+        }
+
+        // Direct Navigation Filter from Sidebar
+        function filterByChapter(chapNum) {
+            document.getElementById('chapterFilter').value = chapNum;
+            applyFilters();
+        }
+
+        // Reset All Filters
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('chapterFilter').value = 'ALL';
+            document.getElementById('contentTypeFilter').value = 'ALL';
+            document.getElementById('topicFilter').value = 'ALL';
+            document.getElementById('showFavoritesBtn').classList.remove('ring-2', 'ring-gold-500');
+            applyFilters();
+            showToast('تمت إعادة ضبط جميع الفلاتر');
+        }
+
+        // Card Expand / Collapse Toggle
+        function toggleCardBody(id) {
+            const body = document.getElementById(`card-body-${id}`);
+            const chevron = document.getElementById(`chevron-${id}`);
+            if (body.classList.contains('hidden')) {
+                body.classList.remove('hidden');
+                chevron.classList.remove('rotate-180');
+            } else {
+                body.classList.add('hidden');
+                chevron.classList.add('rotate-180');
+            }
+        }
+
+        function expandAllCards() {
+            lawArticlesData.forEach(item => {
+                const body = document.getElementById(`card-body-${item.id}`);
+                const chevron = document.getElementById(`chevron-${item.id}`);
+                if (body && chevron) {
+                    body.classList.remove('hidden');
+                    chevron.classList.remove('rotate-180');
+                }
+            });
+        }
+
+        function collapseAllCards() {
+            lawArticlesData.forEach(item => {
+                const body = document.getElementById(`card-body-${item.id}`);
+                const chevron = document.getElementById(`chevron-${item.id}`);
+                if (body && chevron) {
+                    body.classList.add('hidden');
+                    chevron.classList.add('rotate-180');
+                }
+            });
+        }
+
+        // Favorites Functionality
+        function toggleFavorite(id) {
+            const index = favorites.indexOf(id);
+            if (index > -1) {
+                favorites.splice(index, 1);
+                showToast('تم إزالة المادة من المفضلة');
+            } else {
+                favorites.push(id);
+                showToast('تم إضافة المادة للمفضلة');
+            }
+            localStorage.setItem('law182_favs', JSON.stringify(favorites));
+            updateFavBadge();
+            
+            // Re-render icon
+            const icon = document.getElementById(`fav-icon-${id}`);
+            if (icon) {
+                if (favorites.includes(id)) {
+                    icon.classList.add('text-gold-500', 'fill-current');
+                    icon.classList.remove('text-slate-400');
+                } else {
+                    icon.classList.remove('text-gold-500', 'fill-current');
+                    icon.classList.add('text-slate-400');
+                }
+            }
+        }
+
+        function updateFavBadge() {
+            document.getElementById('favCountBadge').innerText = favorites.length;
+        }
+
+        function toggleFavoritesFilter() {
+            const btn = document.getElementById('showFavoritesBtn');
+            if (favorites.length === 0) {
+                showToast('لا توجد مواد مضافة للمفضلة بعد!');
+                return;
+            }
+            
+            currentFilteredData = lawArticlesData.filter(item => favorites.includes(item.id));
+            renderArticles(currentFilteredData);
+            btn.classList.add('ring-2', 'ring-gold-500');
+            showToast(`عرض المواد المفضلة (${favorites.length})`);
+        }
+
+        // Copy Article Text to Clipboard
+        function copyArticleText(id) {
+            const article = lawArticlesData.find(a => a.id === id);
+            if (!article) return;
+
+            const textToCopy = `قانون رقم 182 لسنة 2018 - مادة (${article.number}): ${article.title}\n\nنص القانون:\n${article.lawText}\n\nنص اللائحة التنفيذية:\n${article.execText}`;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    showToast('تم نسخ نص المادة واللائحة بنجاح!');
+                });
+            } else {
+                // Fallback method
+                const textArea = document.createElement("textarea");
+                textArea.value = textToCopy;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast('تم نسخ نص المادة واللائحة بنجاح!');
+            }
+        }
+
+        // Engineering Analysis Modal Controls
+        function openModal(id) {
+            const article = lawArticlesData.find(a => a.id === id);
+            if (!article) return;
+
+            document.getElementById('modalTitle').innerText = `التحليل الهندسي والإجرائي للمادة (${article.number})`;
+            document.getElementById('modalSubTitle').innerText = `${article.title} - ${article.chapterTitle}`;
+            document.getElementById('modalEngineeringText').innerText = article.engineeringText;
+            document.getElementById('modalWarningText').innerText = article.warning;
+
+            const docsContainer = document.getElementById('modalDocsList');
+            docsContainer.innerHTML = article.documentsNeeded.map(doc => `
+                <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-600 mt-1"></i>
+                    <span>${doc}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('analysisModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('analysisModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Toast Feedback System
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
